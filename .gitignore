@@ -5,6 +5,4 @@ _site
 .jekyll-metadata
 *.csv
 
-# TODO: Remove Before Merge
-.devcontainer
 

@@ -4,3 +4,7 @@ __pycache__
 _site
 .jekyll-metadata
 *.csv
+
+# TODO: Remove Before Merge
+.devcontainer
+

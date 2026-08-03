@@ -247,6 +247,8 @@ buffer<bf16> AutoModel::_chunked_insert(chat_meta_info_t& meta_info, std::vector
     return y;
 }
 
+
+  // TODO: JTM: Add the JSON Schema to the args
 std::string AutoModel::_shared_generate(chat_meta_info_t& meta_info, int length_limit, std::ostream& os, std::function<bool()> is_cancelled) {
     std::vector<int> sampled_tokens;
     std::string result;
@@ -303,6 +305,10 @@ std::string AutoModel::_shared_generate(chat_meta_info_t& meta_info, int length_
             os << token_str << std::flush;
             result += token_str;
         }
+
+        // TODO: JTM: LLGUIDANCE FILTERING HERE
+        // REJECT TOKENS WHICH DO NOT FOLLOW THE JSON_SCHEMA
+
         this->profiler_list[TKOEN_DECODE_TIME].stop(1);
         this->token_history.push_back(sampled_token);
         if (this->is_eos(sampled_token)){
